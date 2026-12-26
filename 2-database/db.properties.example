@@ -1,0 +1,6 @@
+# Copy this file, name the copy db.properties, and write your own MySQL settings in it.
+# Change 3306 if your MySQL uses another port (for example 3308).
+# Do not upload db.properties to GitHub.
+db.url=jdbc:mysql://localhost:3306/campus_helpdesk
+db.user=root
+db.password=

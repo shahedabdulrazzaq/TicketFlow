@@ -1,0 +1,54 @@
+erDiagram
+    department_users |o--o{ ticket_audit_logs : "acts in"
+    department_users ||--o{ support_tickets : "submits"
+    it_technicians |o--o{ support_tickets : "is assigned"
+    it_technicians |o--o{ ticket_audit_logs : "acts in"
+    support_tickets ||--o{ ticket_audit_logs : "has"
+
+    department_users {
+        int user_id PK
+        varchar full_name
+        varchar email UK
+        varchar password_hash
+        varchar department_name
+        varchar phone
+        datetime created_at
+    }
+
+    it_technicians {
+        int technician_id PK
+        varchar full_name
+        varchar email UK
+        varchar availability_status
+        datetime created_at
+    }
+
+    support_tickets {
+        int ticket_id PK
+        int user_id FK
+        int technician_id FK "NULL while OPEN"
+        varchar ticket_type "HARDWARE or SOFTWARE"
+        varchar title
+        text description
+        varchar priority
+        varchar device_type
+        varchar location
+        varchar software_name
+        varchar software_version
+        varchar status
+        datetime created_at
+        datetime assigned_at
+        datetime updated_at
+    }
+
+    ticket_audit_logs {
+        bigint log_id PK
+        int ticket_id FK
+        int actor_user_id FK "nullable"
+        int actor_technician_id FK "nullable"
+        varchar action_type
+        varchar old_status
+        varchar new_status
+        varchar description
+        datetime created_at
+    }
