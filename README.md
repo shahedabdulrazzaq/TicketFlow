@@ -10,11 +10,10 @@ A Java client-server desktop application for managing IT support tickets
 
 | Name | Student ID | Role |
 |------|-----------|------|
-| <name> | <id> | Database & JDBC |
-| <name> | <id> | OOP, Exceptions & Logging |
-| <name> | <id> | Networking & Concurrency |
-| <name> | <id> | GUI, Client & QA |
-
+| رغد أحمد ابومنيار | 2231807344 | Database & JDBC |
+| شهد عبدالرزاق أبوكراع | 2231809374 | OOP, Exceptions & Logging |
+| رزان أبوعجيلة شعبان الطويري | 2231805976 | Networking & Concurrency |
+| تقوى حسين الفيتوري | 2221805222 | GUI, Client & QA |
 ## Features
 
 - OOP hierarchy: `SupportTicket` > `HardwareTicket`, `SoftwareTicket`
