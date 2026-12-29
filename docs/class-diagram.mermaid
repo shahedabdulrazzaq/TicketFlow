@@ -1,0 +1,138 @@
+classDiagram
+    class SupportTicket {
+        <<abstract>>
+        -int id
+        -String title
+        -String description
+        -TicketStatus status
+        -TicketPriority priority
+        -LocalDateTime createdAt
+        -int createdBy
+        -Integer technicianId
+        +changeStatus(TicketStatus next)
+        +getTicketType()* String
+    }
+    class HardwareTicket {
+        -String assetTag
+        -String location
+        +getTicketType() String
+    }
+    class SoftwareTicket {
+        -String softwareName
+        -String version
+        +getTicketType() String
+    }
+    class TicketStatus {
+        <<enumeration>>
+        OPEN
+        ASSIGNED
+        IN_PROGRESS
+        RESOLVED
+        CLOSED
+        +canMoveTo(TicketStatus next) boolean
+    }
+    class TicketPriority {
+        <<enumeration>>
+        LOW
+        MEDIUM
+        HIGH
+        URGENT
+    }
+    SupportTicket <|-- HardwareTicket
+    SupportTicket <|-- SoftwareTicket
+    SupportTicket --> TicketStatus
+    SupportTicket --> TicketPriority
+
+    class HelpDeskServer {
+        -ServerSocket serverSocket
+        -ExecutorService pool
+        +start()
+        +stop()
+    }
+    class ClientHandler {
+        -Socket socket
+        -Integer userId
+        -Role role
+        +run()
+    }
+    class TicketManager {
+        -Queue~SupportTicket~ unassigned
+        -Map tickets
+        -Map owners
+        -Map activeTickets
+        ~createTicket() TicketInfo
+        ~claimTicket(int ticketId, int technician) TicketInfo
+        ~claimNext(int technician) TicketInfo
+        ~updateStatus() TicketInfo
+    }
+    class TicketRepository {
+        <<interface>>
+        +findAll() List~SupportTicket~
+        +findName(int id, Role role) String
+        +insert(SupportTicket ticket)
+        +claimTicket(int ticketId, int technicianId)
+        +updateStatus(int ticketId, TicketStatus newStatus)
+    }
+    class TicketDAO {
+        +countOpenTickets() int
+    }
+    class DatabaseConnection {
+        +getConnection()$ Connection
+    }
+    Runnable <|.. ClientHandler
+    HelpDeskServer ..> ClientHandler : starts one per client
+    ClientHandler --> TicketManager : shared by all
+    TicketManager o-- SupportTicket
+    TicketManager --> TicketRepository
+    TicketRepository <|.. TicketDAO
+    TicketDAO ..> DatabaseConnection
+
+    class Request {
+        <<record>>
+        +Command command
+    }
+    class Response {
+        <<record>>
+        +boolean success
+        +String errorType
+        +String message
+        +List~TicketInfo~ tickets
+    }
+    class TicketInfo {
+        <<record>>
+        +from(SupportTicket t)$ TicketInfo
+    }
+    Response o-- TicketInfo
+    ClientHandler ..> Request : reads
+    ClientHandler ..> Response : sends
+
+    class ClientConnection {
+        -Socket socket
+        +send(Request request) Response
+        +close()
+    }
+    class TicketFrame {
+        <<abstract>>
+        ~refresh()*
+        ~updateButtons()*
+    }
+    class LoginFrame
+    class UserFrame
+    class TechnicianFrame
+    JFrame <|-- LoginFrame
+    JFrame <|-- TicketFrame
+    TicketFrame <|-- UserFrame
+    TicketFrame <|-- TechnicianFrame
+    TicketFrame --> ClientConnection
+    LoginFrame ..> ClientConnection : opens
+    ClientConnection ..> Request : sends
+    ClientConnection ..> Response : reads
+
+    class InvalidTicketException
+    class InvalidStatusTransitionException
+    class TicketAlreadyClaimedException
+    class TechnicianBusyException
+    RuntimeException <|-- InvalidTicketException
+    RuntimeException <|-- InvalidStatusTransitionException
+    Exception <|-- TicketAlreadyClaimedException
+    Exception <|-- TechnicianBusyException
