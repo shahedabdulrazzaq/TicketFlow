@@ -12,7 +12,7 @@ public abstract class SupportTicket {
     private TicketPriority priority;
     private LocalDateTime createdAt;
     private int createdBy; // id of the department user
-    private Integer technicianId; // null = لسا ما انسند
+    private Integer technicianId; 
 
     /** A new ticket: OPEN, created now, without a technician. */
     protected SupportTicket(int id, String title, String description, TicketPriority priority, int createdBy) {
