@@ -1,7 +1,7 @@
 # TicketFlow
 
 Campus IT Help Desk & Support Ticketing System (Topic T03)  
-Course: CS 302 Advanced Java Programming
+Course: ITSE322 Advanced Java Programming
 
 Students and employees open tickets for hardware or software problems. IT technicians claim the tickets
 and solve them. It is a desktop client/server application: many clients can work at the same time,
